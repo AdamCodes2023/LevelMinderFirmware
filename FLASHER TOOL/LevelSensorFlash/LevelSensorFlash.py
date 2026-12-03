@@ -117,7 +117,7 @@ def collect_firmware_files(folder_path):
     return flash_plan
 
 
-def flash_firmware(port, flash_plan):
+def flash_firmware(port, flash_plan, erase_all=True):
     """Flash combined firmware images to LevelMinder (ESP32-S3)."""
     try:
         esptool_args = [
@@ -129,6 +129,9 @@ def flash_firmware(port, flash_plan):
             "--flash_freq", "80m",
             "--flash_size", "detect",
         ]
+        if erase_all:
+            esptool_args.append("--erase-all")
+
         for offset, path in flash_plan:
             esptool_args.extend([offset, path])
 
